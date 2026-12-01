@@ -1,2 +1,8 @@
 # jetbrains
 /.idea/
+
+# samples
+/samples/day_*.txt
+
+# inputs
+/inputs/day_*.txt

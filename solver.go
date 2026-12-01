@@ -7,11 +7,15 @@ import (
 	"os"
 	"path"
 	"strings"
+	"time"
 
+	"github.com/steveiliop56/aoc2026/days/day01"
 	"github.com/steveiliop56/aoc2026/shared"
 )
 
-var days []shared.Day
+var days = []shared.Day{
+	&day01.Day01{},
+}
 
 func main() {
 	samplesDir := flag.String("samples-dir", "samples", "Path to samples")
@@ -30,12 +34,12 @@ func main() {
 	}
 
 	if *dayToSolve > len(days) {
-		log.Fatalf("Day %d not implemented yet", *dayToSolve)
+		log.Fatalf("Day %02d not implemented yet", *dayToSolve)
 	}
 
-	log.Printf("Solving day %d part %d", *dayToSolve, *partsToSolve)
+	log.Printf("Solving day %02d part %02d", *dayToSolve, *partsToSolve)
 
-	dayInputFile := fmt.Sprintf("day_%d_part_%d.txt", *dayToSolve, *partsToSolve)
+	dayInputFile := fmt.Sprintf("day_%02d.txt", *dayToSolve)
 	dayInputPath := path.Join(*inputsDir, dayInputFile)
 
 	if *useSamples {
@@ -53,18 +57,23 @@ func main() {
 
 	var result int
 
+	tStart := time.Now()
+
 	switch *partsToSolve {
 	case 1:
 		result, err = day.Part1(input)
 	case 2:
 		result, err = day.Part2(input)
 	default:
-		log.Fatalf("Invalid part %d", *partsToSolve)
+		log.Fatalf("Invalid part %02d", *partsToSolve)
 	}
+
+	tEnd := time.Now()
+	t := tEnd.Sub(tStart)
 
 	if err != nil {
-		log.Fatalf("Failed to solve day %d part %d: %v", *dayToSolve, *partsToSolve, err)
+		log.Fatalf("Failed to solve day %02d part %02d (after %s): %v", *dayToSolve, *partsToSolve, t, err)
 	}
 
-	log.Fatalf("The result for day %d part %d is %d", *dayToSolve, *partsToSolve, result)
+	log.Fatalf("The result for day %02d part %02d is (after %s): %d", *dayToSolve, *partsToSolve, t, result)
 }
