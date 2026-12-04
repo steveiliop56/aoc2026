@@ -35,6 +35,7 @@ func findPattern(line string) string {
 		vd := true
 
 		for _, k := range known {
+			// An LLM helped with the modulo approach
 			pos := k % (i + 1)
 
 			if c, ok := cnf[pos]; ok && c != chars[k] {

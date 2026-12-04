@@ -58,6 +58,7 @@ func rotated(cols [][]string, next [][]string, ci, ri int) int {
 
 	count := 0
 	for _, c := range cords {
+		// An LLM helped with the vector approach
 		disx := c[1] - ri
 		dixy := -(c[0] - ci)
 		p1x := ci - disx
