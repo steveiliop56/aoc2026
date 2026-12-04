@@ -12,6 +12,7 @@ import (
 	"github.com/steveiliop56/aoc2026/days/day01"
 	"github.com/steveiliop56/aoc2026/days/day02"
 	"github.com/steveiliop56/aoc2026/days/day03"
+	"github.com/steveiliop56/aoc2026/days/day04"
 	"github.com/steveiliop56/aoc2026/shared"
 )
 
@@ -19,6 +20,7 @@ var days = []shared.Day{
 	&day01.Day01{},
 	&day02.Day02{},
 	&day03.Day03{},
+	&day04.Day04{},
 }
 
 func main() {
